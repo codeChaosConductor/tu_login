@@ -128,6 +128,22 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
               webViewController.evaluateJavascript(source: jsLoginSlub);
             }
 
+            if (url.toString().contains('studentenwerk-dresden')) {
+              print('called');
+
+              final String jsManageCookies = '''
+                  const banner = document.getElementById('cookieconsent');
+                  if (banner && window.getComputedStyle(banner).display === 'block') {
+                    const essentialBtn = document.getElementById('cookieconsent_essentiell');
+                    if (essentialBtn) {
+                      essentialBtn.click();
+                    }
+                  }
+              ''';
+
+              webViewController.evaluateJavascript(source: jsManageCookies);
+            }
+
             if (url.toString().contains('login.slub-dresden.de')) {
               final String jsLoginSlub = '''
               document.getElementById('txtUsername').value = '${widget.tuEmail}';
