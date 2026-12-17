@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:tu_login/ui/settings/general_settings.dart';
+import 'package:tu_login/ui/settings/slub_settings.dart';
 import 'package:tu_login/ui/settings/zih_settings.dart';
 import 'package:tu_login/ui/settings/design_settings.dart';
 
-enum Setting { sectionsPage, mainSettings, zihSettings, designSettings }
+enum Setting { sectionsPage, mainSettings, zihSettings, slubSettings, designSettings }
 
 final Map<Setting, Widget> destinations = {
   Setting.sectionsPage: const Settings(),
   Setting.mainSettings: const MainSettings(),
   Setting.zihSettings: const ZIHSettings(),
+  Setting.slubSettings: const SlubSettings(),
   Setting.designSettings: const DesignSettings(),
 };
 
@@ -30,13 +32,14 @@ class Settings extends StatefulWidget {
 }
 
 class _SettingsState extends State<Settings> {
-  static const _icons = [Icons.tune, Icons.school, Icons.color_lens_outlined];
+  static const _icons = [Icons.tune, Icons.school, Icons.library_books ,Icons.color_lens_outlined];
 
-  static const _titles = ['Allgemein', 'ZIH Anmeldedaten', 'Design'];
+  static const _titles = ['Allgemein', 'ZIH Anmeldedaten', 'SLUB Anmeldedaten', 'Design'];
 
   static const _descriptions = [
     'Name, Daten löschen',
     'Nutzername, Passwort, TOTP Secret',
+    'TU E-mail, Slub Passwort',
     'Darkmode, Appfarbe',
   ];
 
@@ -46,7 +49,7 @@ class _SettingsState extends State<Settings> {
       appBar: AppBar(title: const Text('Einstellungen'), centerTitle: true),
       body: ListView.builder(
         padding: const EdgeInsets.all(16.0),
-        itemCount: _icons.length,
+        itemCount: _titles.length,
         itemBuilder: (context, index) => _buildCard(context, index),
       ),
     );

@@ -10,12 +10,16 @@ class WebviewAutologin extends StatefulWidget {
   final String zihLoginUsername;
   final String zihLoginPassword;
   final String zihLoginTotpSecret;
+  final String tuEmail;
+  final String slubPassword;
 
   const WebviewAutologin({
     required this.initialUrl,
     required this.zihLoginUsername,
     required this.zihLoginPassword,
     required this.zihLoginTotpSecret,
+    required this.tuEmail,
+    required this.slubPassword,
     super.key,
   });
 
@@ -103,7 +107,7 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             algorithmicDarkeningAllowed: true,
             incognito: true,
             userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            preferredContentMode: UserPreferredContentMode.DESKTOP,
+            preferredContentMode: UserPreferredContentMode.DESKTOP, // apply cleaner solution
 
             useWideViewPort: true,
             loadWithOverviewMode: true,
@@ -158,6 +162,39 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
               webViewController.evaluateJavascript(source: jsLoginRoomPlan);
             }
 
+            if (url.toString().contains('raumbuchung.slub-dresden.de/Web/index.php')) {
+              final String jsLoginSlub = '''
+              document.getElementsByClassName('btn btn-large btn-primary btn-block')[0].click();
+              ''';
+              webViewController.evaluateJavascript(source: jsLoginSlub);
+            }
+
+            if (url.toString().contains('login.slub-dresden.de')) {
+              final String jsLoginSlub = '''
+              document.getElementById('txtUsername').value = '${widget.tuEmail}';
+              document.getElementById('txtPassword').value = '${widget.slubPassword}';
+              document.getElementById('btnLogin').click();
+              ''';
+              webViewController.evaluateJavascript(source: jsLoginSlub);
+            }
+
+            // set to mobile view on certain links
+            if (url.toString().contains('raumbuchung.slub-dresden.de')) {
+              controller.setSettings(settings: InAppWebViewSettings(
+                forceDark: ForceDark.ON,
+                algorithmicDarkeningAllowed: true,
+                incognito: true,
+                userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                preferredContentMode: UserPreferredContentMode.MOBILE,
+
+                useWideViewPort: true,
+                loadWithOverviewMode: true,
+                builtInZoomControls: true,
+                supportZoom: true,
+                displayZoomControls: false,
+              ));
+            }
+
             // login for zih portal
             if (url.toString().contains('idp.tu-dresden.de')) {
               String generatedTOTPCode = AuthTOTP.generateTOTPCode(
@@ -194,9 +231,9 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             // login to opal (selecting tu dresden and proceeding)
             if (url.toString().contains('bildungsportal.sachsen.de/opal/')) {
               final String jsLoginOpal =
-                  '''if (document.getElementById('id12').name == 'shibLogin') {
-                  document.getElementById('id2').value = 13;
-                  document.getElementById('id12').click();
+                  '''if (document.getElementsByClassName('form-select')[0].name == 'wayfselection') {
+                  document.getElementsByClassName('form-select')[0].value = 13;
+                  document.getElementsByClassName('btn btn-highlight btn-custom')[0].click();
                   }''';
 
               webViewController.evaluateJavascript(source: jsLoginOpal);

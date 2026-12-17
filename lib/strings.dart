@@ -1,15 +1,16 @@
 /// Application name
-const String appName = 'tu_login';
+const String appName = 'TU-Login';
 
 ///* LocalStorage
-/// Key for VPlan username
 const String prefsZIHUsernameKey = 'zihUsername';
 
-/// Key for VPlan password
 const String prefsZIHPasswordKey = 'zihPassword';
 
-/// Key for VPlan school number
 const String prefsZIHSecretKey = 'zihSecret';
+
+const String prefsTuEmailKey = 'tuEmail';
+
+const String prefsSlubPasswordKey = 'slubPassword';
 
 /// Key for user-specified name
 const String prefsNameKey = 'name';

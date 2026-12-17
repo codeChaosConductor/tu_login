@@ -42,11 +42,11 @@ class _HomePageState extends State<HomePage> {
     );
 
     if (user.isEmpty || password.isEmpty || secret.isEmpty) {
-      _gotoZIHSettings();
+      _gotoSettings(Setting.zihSettings);
     }
   }
 
-  Future<void> _gotoZIHSettings() async {
+  Future<void> _gotoSettings(Setting setting) async {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -63,7 +63,7 @@ class _HomePageState extends State<HomePage> {
             child: const Text('Einstellungen'),
             onPressed: () {
               Navigator.pop(context);
-              openSettings(context: context, setting: Setting.zihSettings);
+              openSettings(context: context, setting: setting);
             },
           ),
         ],
@@ -84,6 +84,14 @@ class _HomePageState extends State<HomePage> {
       strings.prefsZIHSecretKey,
       '',
     );
+    final String tuEmail = await SecureLocalStorage.getString(
+      strings.prefsTuEmailKey,
+      '',
+    );
+    final String slubPassword = await SecureLocalStorage.getString(
+      strings.prefsSlubPasswordKey,
+      '',
+    );
     if (mounted) {
       Navigator.push(
         context,
@@ -93,6 +101,8 @@ class _HomePageState extends State<HomePage> {
             zihLoginUsername: username,
             zihLoginPassword: password,
             zihLoginTotpSecret: secret,
+            tuEmail: tuEmail,
+            slubPassword: slubPassword,
           ),
         ),
       );
@@ -155,9 +165,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       onPressed: () {
-                        _openWebsite(
-                          'https://tu-dresden.de/tu-dresden/newsportal/news',
-                        );
+                        _openWebsite('https://msx.tu-dresden.de/');
                       },
                     ),
                     Visibility(
@@ -182,15 +190,14 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               children: [
                 const Divider(),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: GridView.count(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 6,
-                    mainAxisSpacing: 6,
-                    children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 6,
+                  mainAxisSpacing: 6,
+                  children: [
                       ElevatedButton(
                         style: ButtonStyle(
                           shape:
@@ -270,14 +277,29 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ),
                         ),
-                        onPressed: () {
-                          _openWebsite('https://selma.tu-dresden.de/');
+                        onPressed: () async {
+                          final String tuEmail = await SecureLocalStorage.getString(
+                            strings.prefsTuEmailKey,
+                            '',
+                          );
+                          final String slubPassword = await SecureLocalStorage.getString(
+                            strings.prefsSlubPasswordKey,
+                            '',
+                          );
+
+                          if (tuEmail.isEmpty || slubPassword.isEmpty) {
+                            _gotoSettings(Setting.slubSettings);
+                          } else {
+                            _openWebsite(
+                              'https://raumbuchung.slub-dresden.de/Web/index.php',
+                            );
+                          }
                         },
                         child: const Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.person, size: 70),
-                            Text('Selma'),
+                            Icon(Icons.library_books, size: 70),
+                            Text('Slub Räume', textAlign: TextAlign.center,),
                           ],
                         ),
                       ),
@@ -318,19 +340,20 @@ class _HomePageState extends State<HomePage> {
                               ),
                         ),
                         onPressed: () {
-                          _openWebsite('https://duckduckgo.com/');
+                          _openWebsite('https://selma.tu-dresden.de/');
                         },
                         child: const Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.public, size: 70),
-                            Text('Browser'),
+                            Icon(Icons.person, size: 70),
+                            Text('Selma'),
                           ],
                         ),
                       ),
                     ],
                   ),
                 ),
+            ),
               ],
             ),
           ),

@@ -1,4 +1,4 @@
-# Fix for WorkManager crash in release mode (used by flutter_downloader)
+# fix for WorkManager crash in release mode (flutter_downloader)
 -keep class androidx.work.impl.** { *; }
 -dontwarn androidx.work.impl.**
 
