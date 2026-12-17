@@ -121,47 +121,6 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             });
           },
           onLoadStop: (controller, url) {
-            if (url.toString().contains('navigator.tu-dresden.de')) {
-              final String jsChangeView =
-                  '''var style = document.createElement('style');
-                  style.innerHTML = `html, body, #portal-wrapper, #portal-main {
-                      max-width: 100% !important;
-                      overflow-x: hidden !important;
-                      box-sizing: border-box !important;
-                    }`;
-                  document.head.appendChild(style);
-
-                  var targetWidth = 900;
-                  var screenWidth = window.innerWidth || document.documentElement.clientWidth || screen.width;
-                  var scale = screenWidth / targetWidth;
-
-                  var meta = document.querySelector('meta[name="viewport"]');
-                  if (meta) {
-                    meta.setAttribute('content', 'width=' + targetWidth + ', initial-scale=' + scale + ', minimum-scale=0.1, maximum-scale=5.0, user-scalable=yes');
-                  } else {
-                    var newMeta = document.createElement('meta');
-                     newMeta.name = 'viewport';
-                    newMeta.content = 'width=' + targetWidth + ', initial-scale=' + scale + ', minimum-scale=0.1, maximum-scale=5.0, user-scalable=yes';
-                    document.head.appendChild(newMeta);
-                  }''';
-
-              // login Raumbelegungsplan
-              final String jsLoginRoomPlan = '''const dialogbutton = document.getElementsByClassName('login')[1];
-                  const submitbutton = document.getElementsByClassName('login')[0];
-                  const userfield = document.getElementsByName('user')[0];
-                  const passwordfield = document.getElementsByName('passwd')[0];
-
-                  userfield.value = '${widget.zihLoginUsername}';
-                  passwordfield.value = '${widget.zihLoginPassword}';
-
-                  dialogbutton.addEventListener('click', () => {
-                  submitbutton.click(); });
-                  ''';
-
-              webViewController.evaluateJavascript(source: jsChangeView);
-              webViewController.evaluateJavascript(source: jsLoginRoomPlan);
-            }
-
             if (url.toString().contains('raumbuchung.slub-dresden.de/Web/index.php')) {
               final String jsLoginSlub = '''
               document.getElementsByClassName('btn btn-large btn-primary btn-block')[0].click();
