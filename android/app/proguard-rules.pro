@@ -4,3 +4,7 @@
 
 # Keep Room database classes if affected
 -keep class * extends androidx.room.RoomDatabase { *; }
+-keep public class * extends androidx.work.InputMerger {
+    public <init>();
+}
+-keep class vn.hunghd.flutterdownloader.** { *; }

@@ -215,6 +215,7 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             }
           },
           onDownloadStartRequest: (controller, downloadStartRequest) async {
+            try {
             CookieManager cookieManager = CookieManager.instance();
             List<Cookie> cookies = await cookieManager.getCookies(
               url: downloadStartRequest.url,
@@ -229,13 +230,16 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             print(downloadStartRequest.url.toString());
             print('${downloadStartRequest.suggestedFilename}_${DateTime.now()}');
             ScaffoldMessengerController(context: context, displayDuration: Duration(seconds: 3)).showMessage('Downloading ${downloadStartRequest.suggestedFilename}');
+            String date = '${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}';
             await FileDownloader.byUrl(
               downloadStartRequest.url.toString(),
-              downloadStartRequest.suggestedFilename ??
-                  'tu_login_download_${DateTime.now().toString()}',
+              downloadStartRequest.suggestedFilename != null ? '${date}_${downloadStartRequest.suggestedFilename}' :
+                  'tu_login_download_${date}',
               headers,
-
             );
+          } catch (e, st) {
+      debugPrint('Release download error: $e\n$st');
+      }
           },
         ),
       ),
