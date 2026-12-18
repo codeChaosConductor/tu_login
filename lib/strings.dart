@@ -20,3 +20,6 @@ const String prefsDarkModeKey = 'isDarkModeEnabled';
 
 /// Key for appcolor
 const String prefsAppColor = 'prefsAppColor';
+
+/// Key for daily download index in local storage
+const String downloadIndex = 'dailyDownloadIndex';

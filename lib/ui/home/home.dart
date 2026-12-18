@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tu_login/core/secure_local_storage.dart';
 
 import 'package:tu_login/strings.dart' as strings;
@@ -190,170 +190,172 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               children: [
                 const Divider(),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 6,
-                  mainAxisSpacing: 6,
-                  children: [
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                                const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(20),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: GridView.count(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 6,
+                      mainAxisSpacing: 6,
+                      children: [
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            shape:
+                                WidgetStateProperty.all<RoundedRectangleBorder>(
+                                  const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
                                   ),
                                 ),
-                              ),
+                          ),
+                          onPressed: () => _openWebsite(
+                            'https://bildungsportal.sachsen.de/opal/',
+                          ),
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.school, size: 70),
+                              Text('Opal'),
+                            ],
+                          ),
                         ),
-                        onPressed: () => _openWebsite(
-                          'https://bildungsportal.sachsen.de/opal/',
-                        ),
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.school, size: 70),
-                            Text('Opal'),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                                const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(20),
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            shape:
+                                WidgetStateProperty.all<RoundedRectangleBorder>(
+                                  const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
                                   ),
                                 ),
-                              ),
+                          ),
+                          onPressed: () {
+                            _openWebsite('https://navigator.tu-dresden.de/');
+                          },
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.location_on, size: 70),
+                              Text('CampusNavigator'),
+                            ],
+                          ),
                         ),
-                        onPressed: () {
-                          _openWebsite('https://navigator.tu-dresden.de/');
-                        },
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.location_on, size: 70),
-                            Text('CampusNavigator'),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                                const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(20),
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            shape:
+                                WidgetStateProperty.all<RoundedRectangleBorder>(
+                                  const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
                                   ),
                                 ),
-                              ),
-                        ),
-                        onPressed: () {
-                          _openWebsite(
-                            'https://www.studentenwerk-dresden.de/mensen/speiseplan/',
-                          );
-                        },
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.fastfood_rounded, size: 70),
-                            Text('Mensa'),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                                const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(20),
-                                  ),
-                                ),
-                              ),
-                        ),
-                        onPressed: () async {
-                          final String tuEmail = await SecureLocalStorage.getString(
-                            strings.prefsTuEmailKey,
-                            '',
-                          );
-                          final String slubPassword = await SecureLocalStorage.getString(
-                            strings.prefsSlubPasswordKey,
-                            '',
-                          );
-
-                          if (tuEmail.isEmpty || slubPassword.isEmpty) {
-                            _gotoSettings(Setting.slubSettings);
-                          } else {
+                          ),
+                          onPressed: () {
                             _openWebsite(
-                              'https://raumbuchung.slub-dresden.de/Web/index.php',
+                              'https://www.studentenwerk-dresden.de/mensen/speiseplan/',
                             );
-                          }
-                        },
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.library_books, size: 70),
-                            Text('Slub Räume', textAlign: TextAlign.center,),
-                          ],
+                          },
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.fastfood_rounded, size: 70),
+                              Text('Mensa'),
+                            ],
+                          ),
                         ),
-                      ),
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                                const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(20),
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            shape:
+                                WidgetStateProperty.all<RoundedRectangleBorder>(
+                                  const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
                                   ),
                                 ),
-                              ),
+                          ),
+                          onPressed: () async {
+                            final String tuEmail =
+                                await SecureLocalStorage.getString(
+                                  strings.prefsTuEmailKey,
+                                  '',
+                                );
+                            final String slubPassword =
+                                await SecureLocalStorage.getString(
+                                  strings.prefsSlubPasswordKey,
+                                  '',
+                                );
+
+                            if (tuEmail.isEmpty || slubPassword.isEmpty) {
+                              _gotoSettings(Setting.slubSettings);
+                            } else {
+                              _openWebsite(
+                                'https://raumbuchung.slub-dresden.de/Web/index.php',
+                              );
+                            }
+                          },
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.library_books, size: 70),
+                              Text('Slub Räume', textAlign: TextAlign.center),
+                            ],
+                          ),
                         ),
-                        onPressed: () {
-                          openSettings(
-                            context: context,
-                            setting: Setting.sectionsPage,
-                          );
-                        },
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.settings, size: 70),
-                            Text('Einstellungen'),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                                const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(20),
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            shape:
+                                WidgetStateProperty.all<RoundedRectangleBorder>(
+                                  const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
                                   ),
                                 ),
-                              ),
+                          ),
+                          onPressed: () {
+                            openSettings(
+                              context: context,
+                              setting: Setting.sectionsPage,
+                            );
+                          },
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.settings, size: 70),
+                              Text('Einstellungen'),
+                            ],
+                          ),
                         ),
-                        onPressed: () {
-                          _openWebsite('https://selma.tu-dresden.de/');
-                        },
-                        child: const Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.person, size: 70),
-                            Text('Selma'),
-                          ],
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            shape:
+                                WidgetStateProperty.all<RoundedRectangleBorder>(
+                                  const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(20),
+                                    ),
+                                  ),
+                                ),
+                          ),
+                          onPressed: () {
+                            _openWebsite('https://selma.tu-dresden.de/');
+                          },
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.person, size: 70),
+                              Text('Selma'),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-            ),
               ],
             ),
           ),

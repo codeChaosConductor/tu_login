@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:auth_totp/auth_totp.dart';
 
+import 'package:tu_login/strings.dart' as strings;
 import 'package:tu_login/core/file_downloader.dart';
 import 'package:tu_login/ui/scaffold_messenger/scaffold_messenger_controller.dart';
+import 'package:tu_login/core/local_storage.dart' as storage;
 
 class WebviewAutologin extends StatefulWidget {
   final String initialUrl;
@@ -107,7 +109,8 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             algorithmicDarkeningAllowed: true,
             incognito: true,
             userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            preferredContentMode: UserPreferredContentMode.DESKTOP, // apply cleaner solution
+            preferredContentMode: UserPreferredContentMode.DESKTOP,
+            // apply cleaner solution
 
             useWideViewPort: true,
             loadWithOverviewMode: true,
@@ -121,7 +124,9 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             });
           },
           onLoadStop: (controller, url) {
-            if (url.toString().contains('raumbuchung.slub-dresden.de/Web/index.php')) {
+            if (url.toString().contains(
+              'raumbuchung.slub-dresden.de/Web/index.php',
+            )) {
               final String jsLoginSlub = '''
               document.getElementsByClassName('btn btn-large btn-primary btn-block')[0].click();
               ''';
@@ -145,7 +150,8 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
             }
 
             if (url.toString().contains('login.slub-dresden.de')) {
-              final String jsLoginSlub = '''
+              final String jsLoginSlub =
+                  '''
               document.getElementById('txtUsername').value = '${widget.tuEmail}';
               document.getElementById('txtPassword').value = '${widget.slubPassword}';
               document.getElementById('btnLogin').click();
@@ -155,19 +161,21 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
 
             // set to mobile view on certain links
             if (url.toString().contains('raumbuchung.slub-dresden.de')) {
-              controller.setSettings(settings: InAppWebViewSettings(
-                forceDark: ForceDark.ON,
-                algorithmicDarkeningAllowed: true,
-                incognito: true,
-                userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                preferredContentMode: UserPreferredContentMode.MOBILE,
+              controller.setSettings(
+                settings: InAppWebViewSettings(
+                  forceDark: ForceDark.ON,
+                  algorithmicDarkeningAllowed: true,
+                  incognito: true,
+                  userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                  preferredContentMode: UserPreferredContentMode.MOBILE,
 
-                useWideViewPort: true,
-                loadWithOverviewMode: true,
-                builtInZoomControls: true,
-                supportZoom: true,
-                displayZoomControls: false,
-              ));
+                  useWideViewPort: true,
+                  loadWithOverviewMode: true,
+                  builtInZoomControls: true,
+                  supportZoom: true,
+                  displayZoomControls: false,
+                ),
+              );
             }
 
             // login for zih portal
@@ -205,8 +213,7 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
 
             // login to opal (selecting tu dresden and proceeding)
             if (url.toString().contains('bildungsportal.sachsen.de/opal/')) {
-              final String jsLoginOpal =
-                  '''if (document.getElementsByClassName('form-select')[0].name == 'wayfselection') {
+              final String jsLoginOpal = '''if (document.getElementsByClassName('form-select')[0].name == 'wayfselection') {
                   document.getElementsByClassName('form-select')[0].value = 13;
                   document.getElementsByClassName('btn btn-highlight btn-custom')[0].click();
                   }''';
@@ -216,30 +223,62 @@ class _WebviewAutologinState extends State<WebviewAutologin> {
           },
           onDownloadStartRequest: (controller, downloadStartRequest) async {
             try {
-            CookieManager cookieManager = CookieManager.instance();
-            List<Cookie> cookies = await cookieManager.getCookies(
-              url: downloadStartRequest.url,
-            );
+              int downloadIndex = 0;
+              String dailyDownloadIndex = storage.LocalStorage.getString(
+                strings.downloadIndex,
+                '',
+              );
 
-            String cookieString = cookies
-                .map((cookie) => '${cookie.name}=${cookie.value}')
-                .join('; ');
+              if (dailyDownloadIndex.isEmpty) {
+                downloadIndex = 0;
+              } else {
+                if (dailyDownloadIndex.contains(
+                  '${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}',
+                )) {
+                  downloadIndex = int.parse(dailyDownloadIndex.split('_')[1]);
+                } else {
+                  downloadIndex = 0;
+                }
+              }
+              dailyDownloadIndex =
+                  '${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}_${downloadIndex}';
+              storage.LocalStorage.setString(
+                strings.downloadIndex,
+                '${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}_${downloadIndex + 1}',
+              );
 
-            Map<String, String> headers = {'Cookie': cookieString};
-            print(cookies);
-            print(downloadStartRequest.url.toString());
-            print('${downloadStartRequest.suggestedFilename}_${DateTime.now()}');
-            ScaffoldMessengerController(context: context, displayDuration: Duration(seconds: 3)).showMessage('Downloading ${downloadStartRequest.suggestedFilename}');
-            String date = '${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}';
-            await FileDownloader.byUrl(
-              downloadStartRequest.url.toString(),
-              downloadStartRequest.suggestedFilename != null ? '${date}_${downloadStartRequest.suggestedFilename}' :
-                  'tu_login_download_${date}',
-              headers,
-            );
-          } catch (e, st) {
-      debugPrint('Release download error: $e\n$st');
-      }
+              CookieManager cookieManager = CookieManager.instance();
+              List<Cookie> cookies = await cookieManager.getCookies(
+                url: downloadStartRequest.url,
+              );
+
+              String cookieString = cookies
+                  .map((cookie) => '${cookie.name}=${cookie.value}')
+                  .join('; ');
+
+              Map<String, String> headers = {'Cookie': cookieString};
+              ScaffoldMessengerController(
+                context: context,
+                displayDuration: Duration(seconds: 3),
+              ).showMessage(
+                'Downloading ${downloadStartRequest.suggestedFilename}',
+              );
+              await FileDownloader.byUrl(
+                downloadStartRequest.url.toString(),
+                downloadStartRequest.suggestedFilename != null
+                    ? '${dailyDownloadIndex}_${downloadStartRequest.suggestedFilename}'
+                    : 'tu_login_download_${dailyDownloadIndex}',
+                headers,
+              );
+            } catch (e, st) {
+              debugPrint('Release download error: $e\n$st');
+              ScaffoldMessengerController(
+                context: context,
+                displayDuration: Duration(seconds: 3),
+              ).showMessage(
+                'Error downloading: ${downloadStartRequest.suggestedFilename}',
+              );
+            }
           },
         ),
       ),

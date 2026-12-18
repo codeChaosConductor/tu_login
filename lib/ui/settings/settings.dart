@@ -1,10 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tu_login/ui/settings/general_settings.dart';
 import 'package:tu_login/ui/settings/slub_settings.dart';
 import 'package:tu_login/ui/settings/zih_settings.dart';
 import 'package:tu_login/ui/settings/design_settings.dart';
 
-enum Setting { sectionsPage, mainSettings, zihSettings, slubSettings, designSettings }
+enum Setting {
+  sectionsPage,
+  mainSettings,
+  zihSettings,
+  slubSettings,
+  designSettings,
+}
 
 final Map<Setting, Widget> destinations = {
   Setting.sectionsPage: const Settings(),
@@ -32,9 +38,19 @@ class Settings extends StatefulWidget {
 }
 
 class _SettingsState extends State<Settings> {
-  static const _icons = [Icons.tune, Icons.school, Icons.library_books ,Icons.color_lens_outlined];
+  static const _icons = [
+    Icons.tune,
+    Icons.school,
+    Icons.library_books,
+    Icons.color_lens_outlined,
+  ];
 
-  static const _titles = ['Allgemein', 'ZIH Anmeldedaten', 'SLUB Anmeldedaten', 'Design'];
+  static const _titles = [
+    'Allgemein',
+    'ZIH Anmeldedaten',
+    'SLUB Anmeldedaten',
+    'Design',
+  ];
 
   static const _descriptions = [
     'Name, Daten löschen',
